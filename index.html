@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>벡그라운드</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="gradient">
+    <h1>벡그라운드 생성기</h1>
+    <input class="color1" type="color" name="color1" value="#00ff00" />
+    <input class="color2" type="color" name="color2" value="#ff0000" />
+    <h2>Current CSS Background</h2>
+    <h3></h3>
+    <script>
+      const body = document.querySelector("#gradient");
+      const color1 = document.querySelector(".color1");
+      const color2 = document.querySelector(".color2");
+      const h3 = document.querySelector("h3");
+
+      color1.addEventListener("change", setGradient);
+      color2.addEventListener("change", setGradient);
+
+      function setGradient() {
+        body.style.background = `linear-gradient(to right, ${color1.value} , ${color2.value})`;
+        h3.textContent = body.style.background + ";";
+      }
+      //background: linear-gradient(to right, red , yellow);
+    </script>
+  </body>
+</html>
